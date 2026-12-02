@@ -1,0 +1,8 @@
+{
+  "name": "atlas-gm",
+  "productName": "Atlas GM",
+  "version": "2.0.0",
+  "description": "Atlas — jeu de rôle ninja solo, hors-ligne, en français. Aucune IA : un Auteur à base de règles.",
+  "main": "main.js",
+  "license": "UNLICENSED"
+}

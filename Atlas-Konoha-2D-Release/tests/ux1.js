@@ -1,0 +1,30 @@
+const A=require('./load.js'),E=A.E;
+A.seed(5);
+const warns=[];console.warn=(...a)=>warns.push(a.join(' ').slice(0,300));
+const pride=E.makePC({name:'Sasu',sex:'m',age:12,village:'konoha',clan:'uchiha',origin:'branche_main',rank:'Genin',aff:['katon'],traits:['doux','compatissant']});
+console.log('uchiha traits',pride.traits);
+const pc=E.makePC({name:'Ren',sex:'m',age:12,village:'kiri',clan:'aucun',origin:'ninja',rank:'Genin',aff:['suiton'],traits:['prudent','loyal'],jin:'isobu'});
+const S=E.newCampaign({pc,settings:{}});A.STORY.open(S);E.choices(S);
+const show=(t)=>console.log(t+'\n  '+S.cur.map(c=>c.label).join('\n  '));
+S.world.hour=7; E.choices(S);
+show('HUB (maison?) '+E.here(S).nom+' home='+A.P.isHome(S));
+const pick=(re)=>{const c=S.cur.find(c=>re.test(c.label)); if(!c) {console.log('!! pas de',re);return;} E.pick(S,c.id);};
+pick(/Esprit/); show('FOLDER esprit');
+pick(/Chercher l’accord/); console.log('sync',S.pc.jin.sync); E.choices(S);
+pick(/Retour/); show('retour'); 
+pick(/Prendre le/); pick(/préparer/); show('après repas+prep');
+pick(/Sortir/); show('menu sortir');
+// rampage test: aller dans une place du village avec gens
+S.menu=null; E.choices(S);
+const ppl=Object.values(S.npcs).filter(n=>n.village==='kiri'&&n.alive!==false);
+const before=ppl.reduce((a,n)=>a+n.disp,0)/ppl.length;
+S.pc.jin.rage=100; S.pc.jin.sync=5; E.afterAction(S); E.choices(S);
+const after=ppl.filter(n=>n.alive!==false).reduce((a,n)=>a+n.disp,0)/ppl.filter(n=>n.alive!==false).length;
+console.log('disp moyen',before.toFixed(1),'->',after.toFixed(1),'fear',S.flags.fear,'morts',ppl.filter(n=>n.alive===false).length,'rampages',S.flags.rampages);
+console.log(S.log.slice(-5).map(l=>l.t.slice(0,200)).join('\n'));
+show('hub après'); 
+// uniques
+const G=A.G; console.log('uniques kiri', JSON.stringify(Object.keys(G.UQ).filter(k=>k!=='__ok'&&G.UQ[k].v.includes('kiri'))));
+console.log('hôtes', JSON.stringify(Object.fromEntries(Object.entries(S.dg.host).map(([b,h])=>[b,h.id]))));
+console.log('visible voies', A.PRG.visible(S).map(t=>t.id));
+console.log('warns',warns.slice(0,5));

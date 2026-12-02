@@ -1,0 +1,46 @@
+ATLAS — CHRONIQUES NINJA
+Prototype test — exploration 2D vue du dessus
+
+LANCEMENT
+1. Ouvrir JOUER.html avec Chrome, Edge ou Firefox récent.
+2. Cliquer sur Nouvelle chronique et créer votre shinobi.
+3. En jeu, la vue Monde 2D est activée par défaut. Le bouton Récit permet de revenir à l'interface narrative classique.
+
+COMMANDES D'EXPLORATION
+- ZQSD ou WASD : déplacement (les flèches fonctionnent aussi).
+- Maj : courir.
+- Clic au sol : se déplacer vers le point choisi.
+- Clic sur un PNJ ou un bâtiment : se diriger vers lui.
+- E : interagir avec le PNJ ou le bâtiment le plus proche.
+- I : ouvrir le sac.
+- Barre en haut : Fiche, Équipement, Sac, Grimoire, Récit.
+
+ÉQUIPEMENT
+La fiche d'équipement utilise cinq emplacements : armure haute, armure basse, bottes, protection de tête et arme. Les éléments équipés influencent les statistiques du moteur existant ; l'arme et certaines protections sont également représentées sur le personnage.
+
+MONDE ET PNJ
+La carte utilise les lieux définis par le moteur de campagne. Les PNJ visibles viennent de la population existante et leur emplacement visuel suit leur emploi du temps (lieu de résidence, travail ou activité). Les PNJ hors écran continuent d'exister dans la simulation. Les interactions ouvrent les dialogues et choix du moteur existant. Les missions ne sont pas demandées à n'importe quel PNJ : elles restent liées aux lieux et personnages autorisés par les règles de campagne.
+
+COMBAT
+Lorsqu'un combat classique commence, l'exploration bascule sur une arène 2D avec votre personnage, l'adversaire, les barres de vie/chakra et les actions du système de combat existant.
+
+ÉTAT DU PROTOTYPE
+- Première intégration jouable de la vue 2D dans la campagne existante.
+- Konoha est la zone de référence ; les autres villages réutilisent leur liste de lieux dans une disposition générée.
+- La population complète n'est pas dessinée simultanément : seuls les personnages pertinents pour la zone sont rendus.
+- Les sprites sont une base visuelle provisoire, cohérente avec le format 2D ; tous les PNJ n'ont pas encore un portrait/sprite individuel.
+- Cette build reste un prototype de présentation et de déplacement : certaines scènes particulières, voyages et batailles de grande ampleur utilisent encore leurs écrans historiques.
+
+HORS LIGNE
+Le fichier JOUER.html regroupe les scripts, styles, polices et sprite du joueur. Aucun serveur, compte ou accès réseau n'est requis. La sauvegarde reste locale au navigateur utilisé.
+
+REVISION KONOHA 2D — CARTES ET INTÉRIEURS
+Voir KONOHA-2D-CARTES.md pour la disposition du village, les cartes intérieures, les comportements des PNJ et les événements plein écran.
+Touches : WASD / flèches pour se déplacer, Maj pour courir, clic pour se déplacer, E pour interagir.
+La tour du Hokage est le centre de Konoha ; les bâtiments sont répartis autour d'elle. Entrer dans un bâtiment ouvre une carte intérieure distincte.
+
+REVISION DECORS, INTERIEURS ET PNJ
+- Chaque village a son propre décor (désert, neige, brume, falaises…), qui change avec les saisons, l'heure et la météo.
+- Les lieux sauvages ont leur propre paysage ; un panneau au sud permet de repartir.
+- Les intérieurs sont aménagés par type de lieu. E examine un meuble ; le bouton « Actions » donne accès aux actions du lieu.
+- Les PNJ marchent, discutent, travaillent et dorment dans leur logement la nuit.

@@ -1,0 +1,22 @@
+const A=require('./load.js'),E=A.E,L=A.L;
+A.seed(3);
+const pc=E.makePC({name:'Ren',sex:'m',age:22,village:'konoha',clan:'aucun',origin:'ninja',rank:'Chunin',aff:['futon'],traits:['curieux','prudent'],orient:'bi'});
+const S=E.newCampaign({pc,settings:{}});
+A.STORY.open(S);
+E.choices(S);
+console.log('roster',L.resOf(S,'konoha').length, 'rels',Object.keys(S.life.rel).length);
+let t0=Date.now();
+const stats={};
+for(let d=0;d<720;d++){ for(let h=0;h<8;h++){ E.advance(S,3);} }
+console.log('time ms',Date.now()-t0, 'day',S.world.year,S.world.day);
+const res=L.resOf(S,'konoha');
+console.log('residents',res.length,'ages',res.map(n=>n.age).sort((a,b)=>a-b).join(','));
+console.log('preg',S.life.preg.length,'kids born',Object.values(S.npcs).filter(n=>n.birthAbs&&n.age<2).length);
+const kinds={}; S.life.news.forEach(n=>kinds[n.k]=(kinds[n.k]||0)+1); console.log(kinds);
+S.life.news.slice(0,12).forEach(n=>console.log(' -',n.t));
+const rels=Object.values(S.life.rel); console.log('couples',rels.filter(r=>r.rs==='couple').length,'marie',rels.filter(r=>r.rs==='marie').length,'ex',rels.filter(r=>r.rs==='ex').length,'rivals',rels.filter(r=>r.fr<=-35).length,'friends',rels.filter(r=>r.fr>=40).length);
+console.log(JSON.stringify(S).length/1024|0,'KB');
+const rr=Object.entries(S.life.rel).filter(([k,r])=>r.rom>0||r.rs);
+console.log('rom rels',rr.length, rr.slice(0,10).map(([k,r])=>JSON.stringify([r.fr,Math.round(r.rom),r.rs,r.rej])).join(' '));
+const singles=res.filter(n=>L.adult(n)&&!n.mate&&!n.spouse); console.log('singles',singles.length, singles.map(n=>n.sex+n.age+n.ori).join(' '));
+let el=0,tot=0; singles.forEach(a=>singles.forEach(b=>{if(a!==b){tot++; if(L.eligibleRom(S,a,b))el++;}})); console.log('eligible pairs',el,'/',tot);
